@@ -1,0 +1,401 @@
+:root {
+        --gf-orange: #FF6700;
+        --gf-black: #050505;
+        --gf-brown: #8B4513;
+        --gf-white: #ffffff;
+            
+        /* Dark Mode (Padrão) */
+        --bg-overlay: rgba(5, 5, 5, 0.92);
+        --card-overlay: linear-gradient(to bottom, rgba(10, 10, 10, 0.85), rgba(10, 10, 10, 0.98));
+        --text-main: var(--gf-white);
+        --text-secondary: #cccccc;
+        --accent-color: var(--gf-orange);   
+        --border-glass: rgba(255, 103, 0, 0.6);
+        --shadow-glass: 0 15px 40px -10px rgba(0, 0, 0, 1);
+        --btn-bg: rgba(255, 103, 0, 0.15);
+        --input-bg: rgba(0, 0, 0, 0.7);
+}
+
+body.light-theme {
+    /* Light Mode */
+    --bg-overlay: rgba(240, 240, 240, 0.95);
+    --card-overlay: linear-gradient(to bottom, rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.98));
+    --text-main: var(--gf-black);
+    --text-secondary: #444444;
+    --accent-color: var(--gf-orange);
+    --border-glass: rgba(255, 103, 0, 0.4);
+    --btn-bg: rgba(255, 103, 0, 0.1);
+    --input-bg: rgba(240, 240, 240, 1);
+}
+
+/* --- GERAIS --- */
+* { 
+    margin: 0;
+    padding: 0; 
+    box-sizing: border-box; 
+    font-family: 'Montserrat', sans-serif; 
+    -webkit-tap-highlight-color: transparent; 
+    transition: all 0.3s ease; 
+}
+a { 
+    text-decoration: none !important; 
+    color: inherit; 
+}
+html { 
+    scroll-behavior: smooth; 
+}
+body {
+    background-image: url('../image/logo.branca.jpg');
+    background-size: cover; 
+    background-position: center; 
+    background-attachment: fixed;
+    min-height: 100vh; 
+    display: flex; 
+    justify-content: center; 
+    align-items: center;
+    color: var(--text-main); 
+    padding: 20px 0;
+}
+body::before { 
+    content: ''; 
+    position: fixed; 
+    top: 0; 
+    left: 0; 
+    width: 100%; 
+    height: 100%;
+    background: var(--bg-overlay); 
+    z-index: -1; 
+    backdrop-filter: blur(6px);
+}
+/* --- CARD COM FUNDO DO LOGO --- */
+.glass-card {
+    width: 100%; 
+    max-width: 440px; 
+    position: relative;
+    background-image: var(--card-overlay), url('logo.branca.jpg');
+    background-size: cover; 
+    background-position: center; 
+    background-repeat: no-repeat;
+    backdrop-filter: blur(15px); 
+    -webkit-backdrop-filter: blur(15px);
+    border: 2px solid var(--border-glass);
+    box-shadow: var(--shadow-glass), inset 0 0 20px rgba(255, 103, 0, 0.1);
+    border-radius: 30px; 
+    padding: 40px 20px; 
+    text-align: center;
+    overflow: hidden;
+        }
+
+.theme-toggle {
+    position: absolute; 
+    top: 25px; 
+    right: 25px;
+    background: var(--btn-bg); 
+    border: 1px solid var(--border-glass);
+    color: var(--accent-color); 
+    width: 40px; 
+    height: 40px; 
+    border-radius: 50%;
+    display: flex; 
+    align-items: center; 
+    justify-content: center; 
+    cursor: pointer; 
+    z-index: 10;
+}
+
+/* --- HEADER --- */
+header.profile-section { 
+    margin-bottom: 30px; 
+}
+.profile-img {
+    width: 160px; 
+    height: 160px; 
+    object-fit: cover;
+    object-position: top;
+    border-radius: 50%; 
+    border: 4px solid var(--accent-color);
+    box-shadow: 0 0 25px rgba(255, 103, 0, 0.5);
+    margin-bottom: 15px;
+}
+h1 { 
+    font-size: 1.8rem; 
+    font-weight: 900; 
+    text-transform: uppercase; 
+    letter-spacing: 2px; 
+    margin-bottom: 5px; 
+    color: var(--text-main); 
+    font-style: italic; 
+    line-height: 1; 
+}
+.logo-text-style {
+    color: var(--gf-white);
+    text-shadow: -1px -1px 0 var(--gf-orange), 1px -1px 0 var(--gf-orange), -1px 1px 0 var(--gf-orange), 1px 1px 0 var(--gf-orange);
+}
+body.light-theme .logo-text-style { 
+    color: var(--gf-black); 
+}
+h2 { 
+    font-size: 0.9rem; 
+    font-weight: 700; 
+    color: var(--accent-color); 
+    letter-spacing: 2px; 
+    text-transform: uppercase; 
+    margin-bottom: 15px; 
+}
+
+/* --- BOTÕES --- */
+.action-grid { 
+    display: grid; 
+    grid-template-columns: 1fr 1fr; 
+    gap: 15px; 
+    margin-bottom: 35px; 
+}
+.btn-action {
+    background: var(--btn-bg); 
+    border: 2px solid var(--border-glass); 
+    border-radius: 15px; 
+    padding: 16px;
+    display: flex; 
+    flex-direction: column; 
+    align-items: center; 
+    gap: 8px; 
+    font-weight: 800;
+}
+.btn-action:hover { 
+    background: var(--accent-color); 
+    transform: translateY(-3px); 
+    border-color: var(--accent-color); 
+    box-shadow: 0 0 15px var(--accent-color); 
+}
+.btn-action i { 
+    font-size: 1.5rem; 
+    color: var(--accent-color); 
+}
+.btn-action span { 
+    font-size: 0.85rem; 
+    font-weight: 700; 
+    text-transform: uppercase; 
+    letter-spacing: 1px; 
+}
+.btn-action:hover i, .btn-action:hover span { 
+    color: var(--gf-black); 
+}
+
+/* --- CARROSSEL --- */
+.cert-carousel {
+    display: flex;
+    align-items: center;
+    justify-content: center; 
+    gap: 15px; 
+    overflow-x: auto; 
+    padding: 20px 5px; 
+    margin-bottom: 30px;
+    scroll-snap-type: x mandatory; 
+    scrollbar-width: none; 
+    -webkit-overflow-scrolling: touch;
+}
+.cert-carousel::-webkit-scrollbar { 
+    display: none; 
+}
+.cert-card {
+    min-width: 240px; 
+    height: 160px;
+    border: 1px solid var(--border-glass); 
+    border-radius: 12px;
+    overflow: hidden; 
+    background: rgba(0,0,0,0.3);
+    transition: 0.3s; 
+    position: relative; 
+    flex-shrink: 0; 
+    scroll-snap-align: center;
+}
+.cert-card img { 
+    width: 100%; 
+    height: 100%; 
+    object-fit: cover; 
+    opacity: 0.9; 
+    transition: 0.3s; 
+}
+.cert-card:hover img { 
+    opacity: 1; 
+    transform: scale(1.05); 
+}
+.cert-card.featured {
+    border: 3px solid var(--accent-color);
+    box-shadow: 0 10px 30px rgba(255, 103, 0, 0.4);
+    transform: scale(1.05);
+}
+.cert-card.featured img { 
+    opacity: 1; 
+}
+.swipe-hint {
+    font-size: 0.6rem; 
+    color: var(--text-secondary); 
+    margin-top: -30px; 
+    margin-bottom: 30px; 
+    opacity: 0.7;
+    display: flex; 
+    align-items: center; 
+    justify-content: center; 
+    gap: 5px;
+}
+/* --- VIDEO CONTAINER (AJUSTADO PARA VERTICAL) --- */
+.video-container { 
+    position: relative; 
+    /* Mudança: Aspect Ratio 9:16 para vídeo vertical (Reels/TikTok style) */
+    padding-bottom: 177.77%; 
+    height: 0; 
+    overflow: hidden; 
+    border-radius: 20px; 
+    border: 3px solid var(--border-glass); 
+    margin-bottom: 40px; 
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    background: #000;
+}
+/* Ajuste do vídeo para cobrir todo o container */
+.video-container video { 
+    position: absolute; 
+    top: 0; 
+    left: 0; 
+    width: 100%; 
+    height: 100%; 
+    object-fit: cover; /* Garante que preencha sem distorcer */
+    border: 0; 
+}      
+/* --- FORMULÁRIO --- */
+.schedule-form { 
+    background: var(--input-bg); 
+    border: 2px solid var(--border-glass); 
+    border-radius: 20px; 
+    padding: 25px 20px; 
+    margin-bottom: 40px; 
+    text-align: left; 
+}
+.form-label { 
+    display: block; 
+    font-size: 0.7rem; 
+    color: var(--accent-color); 
+    margin-bottom: 6px; 
+    font-weight: 800; 
+    text-transform: uppercase; 
+    letter-spacing: 0.5px; 
+}
+.form-input, .form-select, textarea.form-input {
+    width: 100%; 
+    padding: 12px; 
+    border-radius: 8px; 
+    border: 1px solid var(--border-glass);
+    background: rgba(255,255,255,0.05); 
+    color: var(--text-main); 
+    font-size: 0.9rem; 
+    outline: none; 
+    font-weight: 600;
+}
+textarea.form-input { 
+    resize: none; 
+    height: 80px; 
+    font-family: inherit; 
+}
+.btn-schedule {
+    width: 100%; 
+    background: var(--accent-color); 
+    color: var(--gf-black); 
+    font-weight: 900; 
+    padding: 16px; 
+    border: none; 
+    border-radius: 50px; 
+    text-transform: uppercase; 
+    font-size: 0.9rem; 
+    cursor: pointer; 
+    margin-top: 15px;
+    box-shadow: 0 4px 20px rgba(255, 103, 0, 0.4); 
+    display: flex; 
+    align-items: center; 
+    justify-content: center; 
+    gap: 10px;
+}
+
+.btn-schedule:hover{
+    background: var(--accent-color); 
+    transform: translateY(-3px); 
+    border-color: var(--accent-color); 
+    box-shadow: 0 0 15px var(--accent-color); 
+}
+/* --- CTA FINAL --- */
+.cta-final {
+    margin: 20px 0 40px 0;
+    padding: 35px 20px;
+    background: linear-gradient(135deg, var(--gf-black), #2a1a0a);
+    border: 3px solid var(--accent-color); 
+    border-radius: 25px;
+    text-align: center; 
+    display: block; 
+    box-shadow: 0 0 40px rgba(255, 103, 0, 0.3);
+}
+
+.cta-btn-inner:hover{ 
+    background: var(--accent-color); 
+    transform: translateY(-3px); 
+    border-color: var(--accent-color); 
+    box-shadow: 0 0 15px var(--accent-color); 
+}
+.cta-btn-inner {
+    background: var(--accent-color); 
+    color: var(--gf-black); 
+    padding: 14px 40px; 
+    border-radius: 30px; 
+    font-weight: 900; 
+    text-transform: uppercase; 
+    font-size: 1rem; 
+    display: inline-block;
+}
+/* --- FOOTER --- */
+.footer { 
+    border-top: 1px solid var(--border-glass); 
+    padding-top: 30px; 
+    margin-top: 20px; 
+    font-size: 0.7rem; 
+    color: var(--text-secondary); 
+}
+.footer-icons { 
+    display: flex; 
+    justify-content: center; 
+    gap: 25px; 
+    margin-bottom: 25px; 
+}
+.footer-icons a { 
+    color: var(--text-main); 
+    font-size: 1.4rem; 
+    transition: 0.3s; 
+}
+.footer-icons a:hover { 
+    color: var(--accent-color); 
+    transform: translateY(-3px); 
+}
+.ct-btn {
+    display: inline-block; 
+    margin-top: 15px; 
+    padding: 10px 20px;
+    border: 2px solid var(--border-glass); 
+    border-radius: 25px;
+    background: var(--btn-bg); 
+    color: var(--accent-color);
+    font-size: 0.7rem; 
+    font-weight: 700; 
+    text-transform: uppercase; 
+    letter-spacing: 1px; 
+    transition: 0.3s;
+}
+.section-header { 
+    text-align: left; 
+    margin-bottom: 20px; 
+    padding-left: 15px; 
+    border-left: 5px solid var(--accent-color); 
+}
+.section-header h3 { 
+    font-size: 1.3rem; 
+    font-weight: 900; 
+    color: var(--text-main); 
+    text-transform: uppercase; 
+    font-style: italic; 
+}

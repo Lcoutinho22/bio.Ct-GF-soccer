@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <title>G.F SOCCER | Treinamento e Performance</title>
+    <meta name="author" content="Coutinho Tech">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./css/style.css">
+
+</head>
+<body>
+
+    <main class="glass-card">
+        <button class="theme-toggle" onclick="toggleTheme()"><i class="fas fa-sun"></i></button>
+
+        <header class="profile-section">
+            <img src="./image/logo.branca.jpg" alt="Gabriel - G.F SOCCER" class="profile-img">
+            <h1 class="logo-text-style">G.F SOCCER</h1>
+            <h2>Performance & Running</h2>
+        </header>
+
+        <nav class="action-grid">
+            <a href="#contact" class="btn-action">
+                <i class="fas fa-stopwatch"></i> <span>Avaliação</span>
+            </a>
+            <a href="https://ct-gf-soccer.vercel.app/" target="_blank" class="btn-action">
+                <i class="fas fa-external-link-alt"></i> 
+                <span>Visitar Site</span>
+            </a>
+        </nav>
+
+        <section>
+
+            <div class="section-header">
+                <h3>Qualificações</h3>
+            </div>
+            
+            <div class="cert-carousel">
+
+                <div class="cert-card featured">
+                    <img src="./image/cert.principal.jpeg" alt="Certificado Workshop Corrida">
+                </div>
+                
+            </div>
+            <div class="swipe-hint">
+                <i class="fas fa-hand-pointer"></i> Deslize para ver mais</div>
+        </section>
+
+        <section>
+            <div class="section-header">
+                <h3>Treino</h3>
+            </div>
+            <div class="video-container">
+                <video controls autoplay  loop playsinline>
+                    <source src="./video/WhatsApp Video 2026-01-29 at 21.59.08.mp4" type="video/mp4">
+                    Seu navegador não suporta vídeos HTML5.
+                </video>
+            </div>
+        </section>
+
+        <section id="contact">
+
+            <div class="section-header">
+                <h3>Avaliação de Pace</h3>
+            </div>
+            <div class="schedule-form">
+
+                <div class="form-group" style="margin-bottom: 15px;">
+                    <label class="form-label">Nome do Atleta</label>
+                    <input type="text" id="runnerName" class="form-input" placeholder="Seu nome">
+                </div>
+                
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 15px;">
+
+                    <div>
+                        <label class="form-label">Objetivo</label>
+                        <select id="goalSelect" class="form-select">
+                            <option value="" disabled selected>Foco...</option>
+                            <option value="Iniciante">Iniciante</option>
+                            <option value="5km">5km</option>
+                            <option value="10km">10km</option>
+                            <option value="21km">21km (Meia)</option>
+                            <option value="42km">42km (Maratona)</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label class="form-label">Pace Atual</label>
+                        <input type="text" id="paceInput" class="form-input" placeholder="Ex: 5:30 ou '?'">
+                    </div>
+                </div>
+
+                <div class="form-group" style="margin-bottom: 15px;">
+                    <label class="form-label">Dias para Treinar</label>
+                    <input type="text" id="daysInput" class="form-input" placeholder="Ex: Seg, Qua e Sex">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Histórico / Lesões</label>
+                    <textarea id="historyInput" class="form-input" placeholder="Já corre? Tem dores?"></textarea>
+                </div>
+
+                <button onclick="enviarAvaliacao()" class="btn-schedule">
+                    <i class="fab fa-whatsapp"></i> Receber Planilha
+                </button>
+            </div>
+        </section>
+
+        <a href="#contact" class="cta-final">
+            <h2>Bora Correr?</h2>
+            <div class="cta-btn-inner">COMEÇAR AGORA</div>
+        </a>
+
+        <footer class="footer">
+            <div class="footer-icons">
+                <a href="https://www.instagram.com/ct.gfsoccerrp?igsh=MXRoc3pjZ2t5dDJhaA==" target="_blank"><i class="fab fa-instagram"></i></a>
+                <a href="https://strava.app.link/y059jL2An0b" target="_blank"><i class="fab fa-strava"></i></a>
+            </div>
+            <p>© 2026 G.F SOCCER ACADEMY.</p>
+        </footer>
+    </main>
+    <script src="./js/script.js"></script>
+</body>
+</html>
